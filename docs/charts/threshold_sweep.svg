@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-label="Threshold Sweep: F1 vs Template Sibling False Positive Rate">
+<rect width="980" height="420" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="490.0" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f2328">Threshold Sweep on 3,500 Benchmark Pairs</text>
+<text x="263.0" y="62" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Duplicate Detection F1</text>
+<line x1="68" y1="331.0" x2="458" y2="331.0" stroke="#e6eaef" stroke-width="1"/>
+<text x="60" y="335.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.5</text>
+<line x1="68" y1="282.0" x2="458" y2="282.0" stroke="#e6eaef" stroke-width="1"/>
+<text x="60" y="286.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.6</text>
+<line x1="68" y1="232.9" x2="458" y2="232.9" stroke="#e6eaef" stroke-width="1"/>
+<text x="60" y="236.9" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.7</text>
+<line x1="68" y1="183.9" x2="458" y2="183.9" stroke="#e6eaef" stroke-width="1"/>
+<text x="60" y="187.9" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.8</text>
+<line x1="68" y1="134.8" x2="458" y2="134.8" stroke="#e6eaef" stroke-width="1"/>
+<text x="60" y="138.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.9</text>
+<line x1="68" y1="85.8" x2="458" y2="85.8" stroke="#e6eaef" stroke-width="1"/>
+<text x="60" y="89.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">1.0</text>
+<line x1="68.0" y1="76" x2="68.0" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="68.0" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.5</text>
+<line x1="165.5" y1="76" x2="165.5" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="165.5" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.6</text>
+<line x1="263.0" y1="76" x2="263.0" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="263.0" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.7</text>
+<line x1="360.5" y1="76" x2="360.5" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="360.5" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.8</text>
+<line x1="458.0" y1="76" x2="458.0" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="458.0" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.9</text>
+<rect x="68" y="76" width="390" height="255" fill="none" stroke="#8c959f" stroke-width="1"/>
+<text x="263.0" y="369" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e">Jaccard Threshold</text>
+<path d="M68.0,198.6 L116.8,176.7 L165.5,156.2 L214.3,137.2 L263.0,123.0 L311.8,108.0 L341.0,98.9 L360.5,98.3 L409.2,108.0 L458.0,133.6" fill="none" stroke="#6e7781" stroke-width="2" stroke-dasharray="4,3"/>
+<circle cx="68.0" cy="198.6" r="2.5" fill="#6e7781"/>
+<circle cx="116.8" cy="176.7" r="2.5" fill="#6e7781"/>
+<circle cx="165.5" cy="156.2" r="2.5" fill="#6e7781"/>
+<circle cx="214.3" cy="137.2" r="2.5" fill="#6e7781"/>
+<circle cx="263.0" cy="123.0" r="2.5" fill="#6e7781"/>
+<circle cx="311.8" cy="108.0" r="2.5" fill="#6e7781"/>
+<circle cx="341.0" cy="98.9" r="2.5" fill="#6e7781"/>
+<circle cx="360.5" cy="98.3" r="2.5" fill="#6e7781"/>
+<circle cx="409.2" cy="108.0" r="2.5" fill="#6e7781"/>
+<circle cx="458.0" cy="133.6" r="2.5" fill="#6e7781"/>
+<path d="M68.0,160.6 L116.8,142.8 L165.5,126.4 L214.3,112.7 L263.0,107.5 L311.8,109.1 L341.0,119.1 L360.5,129.9 L409.2,157.9 L458.0,214.3" fill="none" stroke="#9a6700" stroke-width="2" stroke-dasharray="2,2"/>
+<circle cx="68.0" cy="160.6" r="2.5" fill="#9a6700"/>
+<circle cx="116.8" cy="142.8" r="2.5" fill="#9a6700"/>
+<circle cx="165.5" cy="126.4" r="2.5" fill="#9a6700"/>
+<circle cx="214.3" cy="112.7" r="2.5" fill="#9a6700"/>
+<circle cx="263.0" cy="107.5" r="2.5" fill="#9a6700"/>
+<circle cx="311.8" cy="109.1" r="2.5" fill="#9a6700"/>
+<circle cx="341.0" cy="119.1" r="2.5" fill="#9a6700"/>
+<circle cx="360.5" cy="129.9" r="2.5" fill="#9a6700"/>
+<circle cx="409.2" cy="157.9" r="2.5" fill="#9a6700"/>
+<circle cx="458.0" cy="214.3" r="2.5" fill="#9a6700"/>
+<path d="M68.0,198.6 L116.8,176.7 L165.5,156.2 L214.3,137.2 L263.0,123.0 L311.8,108.0 L341.0,98.9 L360.5,98.3 L409.2,108.0 L458.0,133.6" fill="none" stroke="#cf222e" stroke-width="2"/>
+<circle cx="68.0" cy="198.6" r="2.5" fill="#cf222e"/>
+<circle cx="116.8" cy="176.7" r="2.5" fill="#cf222e"/>
+<circle cx="165.5" cy="156.2" r="2.5" fill="#cf222e"/>
+<circle cx="214.3" cy="137.2" r="2.5" fill="#cf222e"/>
+<circle cx="263.0" cy="123.0" r="2.5" fill="#cf222e"/>
+<circle cx="311.8" cy="108.0" r="2.5" fill="#cf222e"/>
+<circle cx="341.0" cy="98.9" r="2.5" fill="#cf222e"/>
+<circle cx="360.5" cy="98.3" r="2.5" fill="#cf222e"/>
+<circle cx="409.2" cy="108.0" r="2.5" fill="#cf222e"/>
+<circle cx="458.0" cy="133.6" r="2.5" fill="#cf222e"/>
+<path d="M68.0,174.9 L116.8,160.9 L165.5,147.6 L214.3,132.6 L263.0,120.6 L311.8,107.5 L341.0,98.8 L360.5,98.3 L409.2,108.0 L458.0,133.6" fill="none" stroke="#0969da" stroke-width="2.8"/>
+<circle cx="68.0" cy="174.9" r="3.6" fill="#0969da"/>
+<circle cx="116.8" cy="160.9" r="3.6" fill="#0969da"/>
+<circle cx="165.5" cy="147.6" r="3.6" fill="#0969da"/>
+<circle cx="214.3" cy="132.6" r="3.6" fill="#0969da"/>
+<circle cx="263.0" cy="120.6" r="3.6" fill="#0969da"/>
+<circle cx="311.8" cy="107.5" r="3.6" fill="#0969da"/>
+<circle cx="341.0" cy="98.8" r="3.6" fill="#0969da"/>
+<circle cx="360.5" cy="98.3" r="3.6" fill="#0969da"/>
+<circle cx="409.2" cy="108.0" r="3.6" fill="#0969da"/>
+<circle cx="458.0" cy="133.6" r="3.6" fill="#0969da"/>
+<text x="737.0" y="62" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">Template Sibling FP Rate (lower is better)</text>
+<line x1="542" y1="326.1" x2="932" y2="326.1" stroke="#e6eaef" stroke-width="1"/>
+<text x="534" y="330.1" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.0</text>
+<line x1="542" y1="277.1" x2="932" y2="277.1" stroke="#e6eaef" stroke-width="1"/>
+<text x="534" y="281.1" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.2</text>
+<line x1="542" y1="228.0" x2="932" y2="228.0" stroke="#e6eaef" stroke-width="1"/>
+<text x="534" y="232.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.4</text>
+<line x1="542" y1="179.0" x2="932" y2="179.0" stroke="#e6eaef" stroke-width="1"/>
+<text x="534" y="183.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.6</text>
+<line x1="542" y1="129.9" x2="932" y2="129.9" stroke="#e6eaef" stroke-width="1"/>
+<text x="534" y="133.9" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.8</text>
+<line x1="542" y1="80.9" x2="932" y2="80.9" stroke="#e6eaef" stroke-width="1"/>
+<text x="534" y="84.9" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">1.0</text>
+<line x1="542.0" y1="76" x2="542.0" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="542.0" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.5</text>
+<line x1="639.5" y1="76" x2="639.5" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="639.5" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.6</text>
+<line x1="737.0" y1="76" x2="737.0" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="737.0" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.7</text>
+<line x1="834.5" y1="76" x2="834.5" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="834.5" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.8</text>
+<line x1="932.0" y1="76" x2="932.0" y2="331" stroke="#e6eaef" stroke-width="1"/>
+<text x="932.0" y="349" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636e">0.9</text>
+<rect x="542" y="76" width="390" height="255" fill="none" stroke="#8c959f" stroke-width="1"/>
+<text x="737.0" y="369" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e">Jaccard Threshold</text>
+<path d="M542.0,159.4 L590.8,205.5 L639.5,250.6 L688.2,272.2 L737.0,292.8 L785.8,316.3 L815.0,324.1 L834.5,326.1 L883.2,326.1 L932.0,326.1" fill="none" stroke="#6e7781" stroke-width="2" stroke-dasharray="4,3"/>
+<circle cx="542.0" cy="159.4" r="2.5" fill="#6e7781"/>
+<circle cx="590.8" cy="205.5" r="2.5" fill="#6e7781"/>
+<circle cx="639.5" cy="250.6" r="2.5" fill="#6e7781"/>
+<circle cx="688.2" cy="272.2" r="2.5" fill="#6e7781"/>
+<circle cx="737.0" cy="292.8" r="2.5" fill="#6e7781"/>
+<circle cx="785.8" cy="316.3" r="2.5" fill="#6e7781"/>
+<circle cx="815.0" cy="324.1" r="2.5" fill="#6e7781"/>
+<circle cx="834.5" cy="326.1" r="2.5" fill="#6e7781"/>
+<circle cx="883.2" cy="326.1" r="2.5" fill="#6e7781"/>
+<circle cx="932.0" cy="326.1" r="2.5" fill="#6e7781"/>
+<path d="M542.0,271.7 L590.8,300.1 L639.5,315.8 L688.2,322.7 L737.0,326.1 L785.8,326.1 L815.0,326.1 L834.5,326.1 L883.2,326.1 L932.0,326.1" fill="none" stroke="#9a6700" stroke-width="2" stroke-dasharray="2,2"/>
+<circle cx="542.0" cy="271.7" r="2.5" fill="#9a6700"/>
+<circle cx="590.8" cy="300.1" r="2.5" fill="#9a6700"/>
+<circle cx="639.5" cy="315.8" r="2.5" fill="#9a6700"/>
+<circle cx="688.2" cy="322.7" r="2.5" fill="#9a6700"/>
+<circle cx="737.0" cy="326.1" r="2.5" fill="#9a6700"/>
+<circle cx="785.8" cy="326.1" r="2.5" fill="#9a6700"/>
+<circle cx="815.0" cy="326.1" r="2.5" fill="#9a6700"/>
+<circle cx="834.5" cy="326.1" r="2.5" fill="#9a6700"/>
+<circle cx="883.2" cy="326.1" r="2.5" fill="#9a6700"/>
+<circle cx="932.0" cy="326.1" r="2.5" fill="#9a6700"/>
+<path d="M542.0,159.4 L590.8,205.5 L639.5,250.6 L688.2,272.2 L737.0,292.8 L785.8,316.3 L815.0,324.1 L834.5,326.1 L883.2,326.1 L932.0,326.1" fill="none" stroke="#cf222e" stroke-width="2"/>
+<circle cx="542.0" cy="159.4" r="2.5" fill="#cf222e"/>
+<circle cx="590.8" cy="205.5" r="2.5" fill="#cf222e"/>
+<circle cx="639.5" cy="250.6" r="2.5" fill="#cf222e"/>
+<circle cx="688.2" cy="272.2" r="2.5" fill="#cf222e"/>
+<circle cx="737.0" cy="292.8" r="2.5" fill="#cf222e"/>
+<circle cx="785.8" cy="316.3" r="2.5" fill="#cf222e"/>
+<circle cx="815.0" cy="324.1" r="2.5" fill="#cf222e"/>
+<circle cx="834.5" cy="326.1" r="2.5" fill="#cf222e"/>
+<circle cx="883.2" cy="326.1" r="2.5" fill="#cf222e"/>
+<circle cx="932.0" cy="326.1" r="2.5" fill="#cf222e"/>
+<path d="M542.0,255.0 L590.8,264.3 L639.5,278.5 L688.2,283.9 L737.0,297.2 L785.8,316.3 L815.0,324.1 L834.5,326.1 L883.2,326.1 L932.0,326.1" fill="none" stroke="#0969da" stroke-width="2.8"/>
+<circle cx="542.0" cy="255.0" r="3.6" fill="#0969da"/>
+<circle cx="590.8" cy="264.3" r="3.6" fill="#0969da"/>
+<circle cx="639.5" cy="278.5" r="3.6" fill="#0969da"/>
+<circle cx="688.2" cy="283.9" r="3.6" fill="#0969da"/>
+<circle cx="737.0" cy="297.2" r="3.6" fill="#0969da"/>
+<circle cx="785.8" cy="316.3" r="3.6" fill="#0969da"/>
+<circle cx="815.0" cy="324.1" r="3.6" fill="#0969da"/>
+<circle cx="834.5" cy="326.1" r="3.6" fill="#0969da"/>
+<circle cx="883.2" cy="326.1" r="3.6" fill="#0969da"/>
+<circle cx="932.0" cy="326.1" r="3.6" fill="#0969da"/>
+<line x1="135" y1="388" x2="159" y2="388" stroke="#6e7781" stroke-width="2" stroke-dasharray="4,3"/>
+<circle cx="147" cy="388" r="3" fill="#6e7781"/>
+<text x="165" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328">Char 5-gram Exact</text>
+<line x1="315" y1="388" x2="339" y2="388" stroke="#9a6700" stroke-width="2" stroke-dasharray="2,2"/>
+<circle cx="327" cy="388" r="3" fill="#9a6700"/>
+<text x="345" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328">Word 3-gram Exact</text>
+<line x1="495" y1="388" x2="519" y2="388" stroke="#cf222e" stroke-width="2"/>
+<circle cx="507" cy="388" r="3" fill="#cf222e"/>
+<text x="525" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328">Cascade (No Guard)</text>
+<line x1="675" y1="388" x2="699" y2="388" stroke="#0969da" stroke-width="2.8"/>
+<circle cx="687" cy="388" r="3" fill="#0969da"/>
+<text x="705" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1f2328">Cascade (With Template Guard)</text>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "normalization": {
+    "unicode_form": "NFKC",
+    "casefold": true,
+    "strip_punctuation": true,
+    "collapse_whitespace": true
+  },
+  "shingling": {
+    "char_k": 5,
+    "word_k": 3
+  },
+  "minhash": {
+    "num_perm": 128,
+    "seed": 42,
+    "lsh_threshold": 0.65,
+    "lsh_ensemble_threshold": 0.8,
+    "lsh_ensemble_num_part": 8
+  },
+  "thresholds": {
+    "near_jaccard_char5": 0.78,
+    "partial_containment_char5": 0.88,
+    "partial_max_length_ratio": 0.85,
+    "partial_min_jaccard_char5": 0.35,
+    "template_guard_min_char5": 0.35,
+    "template_guard_max_char5": 0.88,
+    "template_min_anchor_count": 2,
+    "template_min_anchor_containment": 0.25,
+    "template_max_word3_jaccard": 0.62
+  },
+  "clustering": {
+    "merge_relations": [
+      "exact_duplicate",
+      "near_duplicate"
+    ]
+  }
+}

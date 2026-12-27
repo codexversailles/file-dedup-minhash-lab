@@ -1,0 +1,61 @@
+from dedup_lab.cluster import (
+    ClusterSummary,
+    DedupRules,
+    DeduplicationPipeline,
+    DocumentSignature,
+    PairVerdict,
+    UnionFind,
+    build_document_signature,
+    classify_pair,
+)
+from dedup_lab.minhash import (
+    DatasketchContainmentIndex,
+    DatasketchLSHIndex,
+    PureMinHash,
+    PureMinHashLSH,
+    build_datasketch_minhash,
+    build_pure_minhash,
+    optimal_lsh_params,
+)
+from dedup_lab.normalize import (
+    extract_fact_anchors,
+    normalize_text,
+    normalized_sha256,
+    raw_sha256,
+)
+from dedup_lab.shingle import (
+    char_shingles,
+    exact_containment,
+    exact_jaccard,
+    length_ratio,
+    max_containment,
+    word_shingles,
+)
+
+__all__ = [
+    "ClusterSummary",
+    "DatasketchContainmentIndex",
+    "DatasketchLSHIndex",
+    "DedupRules",
+    "DeduplicationPipeline",
+    "DocumentSignature",
+    "PairVerdict",
+    "PureMinHash",
+    "PureMinHashLSH",
+    "UnionFind",
+    "build_datasketch_minhash",
+    "build_document_signature",
+    "build_pure_minhash",
+    "char_shingles",
+    "classify_pair",
+    "exact_containment",
+    "exact_jaccard",
+    "extract_fact_anchors",
+    "length_ratio",
+    "max_containment",
+    "normalize_text",
+    "normalized_sha256",
+    "optimal_lsh_params",
+    "raw_sha256",
+    "word_shingles",
+]
