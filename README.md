@@ -45,64 +45,16 @@ Measured with default rules (`contracts/dedup_rules.json`):
 
 *Scope limit:* This benchmark tests surface, structural, containment, and templated factual variations. True semantic paraphrases or cross-lingual translations with low surface overlap still require embedding or LLM escalation.
 
-## Diagrams
+## Charts
 
-### Multi-Stage Zero-LLM Deduplication Flow
+### Threshold Sweep: F1 vs. Template-Sibling False Positives
+![Threshold Sweep: F1 vs Template Sibling False Positive Rate](docs/charts/threshold_sweep.svg)
 
-```text
-Raw Documents
-     |
-     v
-[1. normalize.py]   Raw SHA-256 + NFKC Canonical SHA-256 + Fact Anchors
-     |
-     +---> Hash match? --------------------> exact_duplicate (O(N), zero error)
-     |
-     v
-[2. minhash.py]     Char 5-gram / Word 3-gram + Pure/datasketch LSH
-     |              + MinHashLSHEnsemble (directional containment)
-     v
-[3. cluster.py]     Candidate Pair Classifier:
-     |
-     +---> Same word multiset? ------------> near_duplicate (sentence reorder)
-     +---> Containment >= 0.985 & wr >=0.78> near_duplicate (header/footer wrap)
-     +---> Containment >= 0.88  & wr < 0.78> partial_overlap (trunc / merged)
-     +---> J_c5 >= 0.735, J_w1 >= 0.82,
-     |     & Fact Anchors Equal -----------> near_duplicate (light edit)
-     +---> Anchor Conflict (J_c5 >= 0.35) -> template_sibling (BLOCKED merge)
-     |
-     v
-[4. Union-Find]     Cluster true duplicates; keep template siblings separate
-```
+### Jaccard Similarity vs. Max Directional Containment (3,500 Pairs)
+![Char 5-gram Jaccard vs Max Directional Containment](docs/charts/jaccard_vs_containment.svg)
 
-### Benchmark Results Across All 11 Transformations (`pairs.jsonl`, 3,500 pairs)
-
-```text
-TRANSFORMATION       COUNT   PREDICTED CLASSIFICATION (100% Accuracy, FP=0, FN=0)
------------------------------------------------------------------------------------
-exact_copy            200    [####################] 200 exact_duplicate
-format_only           300    [####################] 300 exact_duplicate
-unicode_only          200    [####################] 200 exact_duplicate
-boilerplate_added     300    [####################] 300 near_duplicate
-sentence_reorder      300    [####################] 300 near_duplicate
-light_edit            400    [####################] 400 near_duplicate
-truncated             250    [####################] 250 partial_overlap
-merged_into_longer    250    [####################] 250 partial_overlap
-heavy_rewrite         300    [###################.] 291 template_sibling | 9 keep
-template_sibling      500    [####################] 498 template_sibling | 2 keep
-unrelated             500    [####################] 500 unrelated (keep)
-```
-
-### Collection B-in-A Audit (`1,500 × 2,000` via LSH + `MinHashLSHEnsemble`)
-
-```text
-Planted Duplicates (550 / 1,500 = 36.67%)   [##########          ] 550/550 caught (100%)
-  - Exact (copy/format/unicode)             300 exact_duplicate
-  - Near (edit/boilerplate/reorder)         200 near_duplicate
-  - Partial (truncated)                      50 partial_overlap
-New Non-Duplicates (950 / 1,500 = 63.33%)   [####################] 950/950 blocked (0 FP)
-```
-
-*Static SVG plots are also available in [`docs/charts/`](docs/charts/).*
+### Predicted Classification Across All 11 Transformations
+![Classification Breakdown by Benchmark Transformation](docs/charts/transformation_breakdown.svg)
 
 ## Project Layout
 
