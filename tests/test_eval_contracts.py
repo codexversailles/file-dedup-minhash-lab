@@ -57,9 +57,10 @@ def test_fixture_contract_achieves_high_f1_and_zero_template_fp() -> None:
     tmpl = compute_template_fp_rate(pairs, [v.is_duplicate for v in verdicts])
     partial = compute_partial_overlap_recall(pairs, [v.relation for v in verdicts])
 
-    assert binary["f1"] >= 0.90
+    assert binary["accuracy"] == 1.0
+    assert binary["f1"] == 1.0
     assert tmpl["template_fp_rate"] == 0.0
-    assert partial["partial_recall"] >= 0.75
+    assert partial["partial_exact_recall"] == 1.0
 
 
 def test_threshold_sweep_runs_offline_on_fixture() -> None:

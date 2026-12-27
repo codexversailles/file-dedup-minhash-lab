@@ -134,3 +134,30 @@ def test_template_guard_blocks_high_char_overlap_sibling() -> None:
     verdict = classify_pair(sig_a, sig_b, rules, use_template_guard=True)
     assert verdict.relation == "template_sibling"
     assert verdict.is_duplicate is False
+
+
+def test_numeric_fact_conflict_blocks_material_contract_amendment() -> None:
+    rules = DedupRules.from_json()
+    sig_a = build_document_signature(
+        "a",
+        "This Agreement is entered into by Orchid Software and Redfern Holdings on 16 September 2021. "
+        "The Supplier shall deliver the services described in Schedule D within 46 business days of each purchase order. "
+        "Either party may terminate this Agreement on 23 days written notice.",
+        rules,
+        include_pure_minhash=False,
+        include_datasketch_minhash=False,
+    )
+    sig_b = build_document_signature(
+        "b",
+        "This Agreement is entered into by Orchid Software and Redfern Holdings on 16 September 2021. "
+        "The Supplier shall deliver the services described in Schedule D within 44 business days of each purchase order. "
+        "Either party may terminate this Agreement on 12 days written notice.",
+        rules,
+        include_pure_minhash=False,
+        include_datasketch_minhash=False,
+    )
+    verdict = classify_pair(sig_a, sig_b, rules, use_template_guard=True)
+    assert verdict.jaccard_char5 > 0.90
+    assert verdict.is_duplicate is False
+    assert verdict.relation == "template_sibling"
+

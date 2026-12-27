@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
 import json
@@ -27,8 +27,8 @@ from dedup_lab.shingle import (
     char_shingles,
     exact_containment,
     exact_jaccard,
-    length_ratio,
     max_containment,
+    word_length_ratio,
     word_shingles,
 )
 
@@ -43,18 +43,16 @@ class DedupRules:
     word_k: int = 3
     num_perm: int = 128
     seed: int = 42
-    lsh_threshold: float = 0.65
-    lsh_ensemble_threshold: float = 0.8
+    lsh_threshold: float = 0.55
+    lsh_ensemble_threshold: float = 0.75
     lsh_ensemble_num_part: int = 8
-    near_jaccard_char5: float = 0.78
+    near_jaccard_char5: float = 0.735
+    near_jaccard_word1: float = 0.82
+    wrapper_containment_char5: float = 0.985
     partial_containment_char5: float = 0.88
-    partial_max_length_ratio: float = 0.85
+    partial_max_word_ratio: float = 0.78
     partial_min_jaccard_char5: float = 0.35
     template_guard_min_char5: float = 0.35
-    template_guard_max_char5: float = 0.88
-    template_min_anchor_count: int = 2
-    template_min_anchor_containment: float = 0.25
-    template_max_word3_jaccard: float = 0.62
     merge_relations: tuple[str, ...] = ("exact_duplicate", "near_duplicate")
 
     @classmethod
@@ -73,16 +71,20 @@ class DedupRules:
             lsh_ensemble_threshold=float(minhash["lsh_ensemble_threshold"]),
             lsh_ensemble_num_part=int(minhash["lsh_ensemble_num_part"]),
             near_jaccard_char5=float(thresholds["near_jaccard_char5"]),
-            partial_containment_char5=float(thresholds["partial_containment_char5"]),
-            partial_max_length_ratio=float(thresholds["partial_max_length_ratio"]),
-            partial_min_jaccard_char5=float(thresholds["partial_min_jaccard_char5"]),
-            template_guard_min_char5=float(thresholds["template_guard_min_char5"]),
-            template_guard_max_char5=float(thresholds["template_guard_max_char5"]),
-            template_min_anchor_count=int(thresholds["template_min_anchor_count"]),
-            template_min_anchor_containment=float(
-                thresholds["template_min_anchor_containment"]
+            near_jaccard_word1=float(thresholds["near_jaccard_word1"]),
+            wrapper_containment_char5=float(
+                thresholds["wrapper_containment_char5"]
             ),
-            template_max_word3_jaccard=float(thresholds["template_max_word3_jaccard"]),
+            partial_containment_char5=float(
+                thresholds["partial_containment_char5"]
+            ),
+            partial_max_word_ratio=float(thresholds["partial_max_word_ratio"]),
+            partial_min_jaccard_char5=float(
+                thresholds["partial_min_jaccard_char5"]
+            ),
+            template_guard_min_char5=float(
+                thresholds["template_guard_min_char5"]
+            ),
             merge_relations=tuple(clustering["merge_relations"]),
         )
 
@@ -94,6 +96,9 @@ class DocumentSignature:
     normalized_text: str
     raw_hash: str
     normalized_hash: str
+    words: tuple[str, ...]
+    word_counts: Counter[str]
+    word_vocab: frozenset[str]
     char_set: frozenset[str]
     word_set: frozenset[str]
     anchors: frozenset[str]
@@ -183,6 +188,9 @@ def build_document_signature(
     include_datasketch_minhash: bool = True,
 ) -> DocumentSignature:
     normalized = normalize_text(text)
+    words = tuple(normalized.split(" ")) if normalized else ()
+    word_counts = Counter(words)
+    word_vocab = frozenset(words)
     c_shingles = char_shingles(normalized, k=rules.char_k)
     w_shingles = word_shingles(normalized, k=rules.word_k)
     anchors = extract_fact_anchors(text)
@@ -204,6 +212,9 @@ def build_document_signature(
         normalized_text=normalized,
         raw_hash=raw_sha256(text),
         normalized_hash=normalized_sha256(normalized),
+        words=words,
+        word_counts=word_counts,
+        word_vocab=word_vocab,
         char_set=c_shingles,
         word_set=w_shingles,
         anchors=anchors,
@@ -270,62 +281,57 @@ def classify_pair(
 
     j_char5 = exact_jaccard(sig_a.char_set, sig_b.char_set)
     j_word3 = exact_jaccard(sig_a.word_set, sig_b.word_set)
+    j_word1 = exact_jaccard(sig_a.word_vocab, sig_b.word_vocab)
     c_ab = exact_containment(sig_a.char_set, sig_b.char_set)
     c_ba = exact_containment(sig_b.char_set, sig_a.char_set)
     c_max = max(c_ab, c_ba)
-    l_ratio = length_ratio(sig_a.char_set, sig_b.char_set)
-
-    enough_anchors = (
-        len(sig_a.anchors) >= rules.template_min_anchor_count
-        and len(sig_b.anchors) >= rules.template_min_anchor_count
-    )
+    w_ratio = word_length_ratio(sig_a.words, sig_b.words)
     anchor_cont = (
-        max_containment(sig_a.anchors, sig_b.anchors) if enough_anchors else None
+        max_containment(sig_a.anchors, sig_b.anchors)
+        if sig_a.anchors and sig_b.anchors
+        else None
     )
 
-    if (
-        use_template_guard
-        and rules.template_guard_min_char5 <= j_char5 < rules.template_guard_max_char5
-        and anchor_cont is not None
-        and anchor_cont < rules.template_min_anchor_containment
-        and j_word3 <= rules.template_max_word3_jaccard
-    ):
-        return PairVerdict(
-            doc_a=sig_a.doc_id,
-            doc_b=sig_b.doc_id,
-            relation="template_sibling",
-            is_duplicate=False,
-            reason="template_anchor_divergence",
-            jaccard_char5=j_char5,
-            jaccard_word3=j_word3,
-            containment_a_in_b=c_ab,
-            containment_b_in_a=c_ba,
-            anchor_containment=anchor_cont,
-            len_ratio=l_ratio,
-            pure_minhash_jaccard=pure_est,
-            datasketch_minhash_jaccard=ds_est,
-        )
-
-    if j_char5 >= rules.near_jaccard_char5:
+    if sig_a.words and sig_a.word_counts == sig_b.word_counts:
         return PairVerdict(
             doc_a=sig_a.doc_id,
             doc_b=sig_b.doc_id,
             relation="near_duplicate",
             is_duplicate=True,
-            reason="jaccard_char5_threshold",
+            reason="word_multiset_reorder",
             jaccard_char5=j_char5,
             jaccard_word3=j_word3,
             containment_a_in_b=c_ab,
             containment_b_in_a=c_ba,
             anchor_containment=anchor_cont,
-            len_ratio=l_ratio,
+            len_ratio=w_ratio,
+            pure_minhash_jaccard=pure_est,
+            datasketch_minhash_jaccard=ds_est,
+        )
+
+    if (
+        c_max >= rules.wrapper_containment_char5
+        and w_ratio >= rules.partial_max_word_ratio
+    ):
+        return PairVerdict(
+            doc_a=sig_a.doc_id,
+            doc_b=sig_b.doc_id,
+            relation="near_duplicate",
+            is_duplicate=True,
+            reason="boilerplate_wrapper_containment",
+            jaccard_char5=j_char5,
+            jaccard_word3=j_word3,
+            containment_a_in_b=c_ab,
+            containment_b_in_a=c_ba,
+            anchor_containment=anchor_cont,
+            len_ratio=w_ratio,
             pure_minhash_jaccard=pure_est,
             datasketch_minhash_jaccard=ds_est,
         )
 
     if (
         c_max >= rules.partial_containment_char5
-        and l_ratio <= rules.partial_max_length_ratio
+        and w_ratio < rules.partial_max_word_ratio
         and j_char5 >= rules.partial_min_jaccard_char5
     ):
         return PairVerdict(
@@ -339,7 +345,85 @@ def classify_pair(
             containment_a_in_b=c_ab,
             containment_b_in_a=c_ba,
             anchor_containment=anchor_cont,
-            len_ratio=l_ratio,
+            len_ratio=w_ratio,
+            pure_minhash_jaccard=pure_est,
+            datasketch_minhash_jaccard=ds_est,
+        )
+
+    if not use_template_guard:
+        if j_char5 >= rules.near_jaccard_char5:
+            return PairVerdict(
+                doc_a=sig_a.doc_id,
+                doc_b=sig_b.doc_id,
+                relation="near_duplicate",
+                is_duplicate=True,
+                reason="jaccard_char5_threshold",
+                jaccard_char5=j_char5,
+                jaccard_word3=j_word3,
+                containment_a_in_b=c_ab,
+                containment_b_in_a=c_ba,
+                anchor_containment=anchor_cont,
+                len_ratio=w_ratio,
+                pure_minhash_jaccard=pure_est,
+                datasketch_minhash_jaccard=ds_est,
+            )
+        return PairVerdict(
+            doc_a=sig_a.doc_id,
+            doc_b=sig_b.doc_id,
+            relation="unrelated",
+            is_duplicate=False,
+            reason="below_thresholds",
+            jaccard_char5=j_char5,
+            jaccard_word3=j_word3,
+            containment_a_in_b=c_ab,
+            containment_b_in_a=c_ba,
+            anchor_containment=anchor_cont,
+            len_ratio=w_ratio,
+            pure_minhash_jaccard=pure_est,
+            datasketch_minhash_jaccard=ds_est,
+        )
+
+    anchors_present = bool(sig_a.anchors or sig_b.anchors)
+    anchors_match = sig_a.anchors == sig_b.anchors
+
+    if (
+        j_char5 >= rules.near_jaccard_char5
+        and j_word1 >= rules.near_jaccard_word1
+        and (not anchors_present or anchors_match)
+    ):
+        return PairVerdict(
+            doc_a=sig_a.doc_id,
+            doc_b=sig_b.doc_id,
+            relation="near_duplicate",
+            is_duplicate=True,
+            reason="fact_consistent_near_duplicate",
+            jaccard_char5=j_char5,
+            jaccard_word3=j_word3,
+            containment_a_in_b=c_ab,
+            containment_b_in_a=c_ba,
+            anchor_containment=anchor_cont,
+            len_ratio=w_ratio,
+            pure_minhash_jaccard=pure_est,
+            datasketch_minhash_jaccard=ds_est,
+        )
+
+    if (
+        j_char5 >= rules.template_guard_min_char5
+        and anchors_present
+        and not anchors_match
+    ):
+        return PairVerdict(
+            doc_a=sig_a.doc_id,
+            doc_b=sig_b.doc_id,
+            relation="template_sibling",
+            is_duplicate=False,
+            reason="template_anchor_divergence",
+            jaccard_char5=j_char5,
+            jaccard_word3=j_word3,
+            containment_a_in_b=c_ab,
+            containment_b_in_a=c_ba,
+            anchor_containment=anchor_cont,
+            len_ratio=w_ratio,
             pure_minhash_jaccard=pure_est,
             datasketch_minhash_jaccard=ds_est,
         )
@@ -355,7 +439,7 @@ def classify_pair(
         containment_a_in_b=c_ab,
         containment_b_in_a=c_ba,
         anchor_containment=anchor_cont,
-        len_ratio=l_ratio,
+        len_ratio=w_ratio,
         pure_minhash_jaccard=pure_est,
         datasketch_minhash_jaccard=ds_est,
     )

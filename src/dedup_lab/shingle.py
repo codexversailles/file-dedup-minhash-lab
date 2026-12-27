@@ -50,3 +50,11 @@ def length_ratio(set_a: AbstractSet[str], set_b: AbstractSet[str]) -> float:
     if max_len == 0:
         return 1.0
     return min(len(set_a), len(set_b)) / max_len
+
+
+def word_length_ratio(words_a: tuple[str, ...], words_b: tuple[str, ...]) -> float:
+    max_len = max(len(words_a), len(words_b))
+    if max_len == 0:
+        return 1.0
+    return min(len(words_a), len(words_b)) / max_len
+

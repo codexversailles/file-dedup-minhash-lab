@@ -242,6 +242,7 @@ def sweep(
     table = Table(title=f"Benchmark Evaluation ({report['pair_count']} pairs)")
     table.add_column("Metric", style="cyan")
     table.add_column("Value", justify="right")
+    table.add_row("Accuracy", f"{binary['accuracy']:.4f}")
     table.add_row("Precision", f"{binary['precision']:.4f}")
     table.add_row("Recall", f"{binary['recall']:.4f}")
     table.add_row("F1", f"{binary['f1']:.4f}")

@@ -29,6 +29,7 @@ from dedup_lab.shingle import (
     exact_jaccard,
     length_ratio,
     max_containment,
+    word_length_ratio,
     word_shingles,
 )
 
@@ -57,5 +58,6 @@ __all__ = [
     "normalized_sha256",
     "optimal_lsh_params",
     "raw_sha256",
+    "word_length_ratio",
     "word_shingles",
 ]
